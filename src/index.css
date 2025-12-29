@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
+
+
+/* Import Google Fonts with optimal loading */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -41,29 +44,7 @@
 
     --radius: 0.75rem;
 
-    /* Wedding specific tokens */
-    --wedding-rose: 350 60% 65%;
-    --wedding-blush: 350 40% 92%;
-    --wedding-gold: 40 70% 60%;
-    --wedding-sage: 140 25% 75%;
-    --wedding-cream: 40 30% 96%;
-    --wedding-charcoal: 350 15% 20%;
-
-    /* Gradients */
-    --gradient-romantic: linear-gradient(135deg, hsl(350 40% 92%) 0%, hsl(30 30% 98%) 50%, hsl(350 30% 94%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(40 70% 60%) 0%, hsl(35 65% 70%) 100%);
-    --gradient-rose: linear-gradient(135deg, hsl(350 60% 65%) 0%, hsl(350 50% 75%) 100%);
-
-    /* Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(350 30% 70% / 0.15);
-    --shadow-card: 0 8px 30px -8px hsl(350 30% 60% / 0.12);
-    --shadow-elevated: 0 20px 50px -15px hsl(350 30% 50% / 0.2);
-
-    /* Typography */
-    --font-serif: 'Cormorant Garamond', serif;
-    --font-elegant: 'Lora', serif;
-    --font-sans: 'Montserrat', sans-serif;
-
+    /* Sidebar */
     --sidebar-background: 30 25% 97%;
     --sidebar-foreground: 350 15% 25%;
     --sidebar-primary: 350 60% 65%;
@@ -72,6 +53,14 @@
     --sidebar-accent-foreground: 350 15% 25%;
     --sidebar-border: 350 20% 90%;
     --sidebar-ring: 350 60% 65%;
+
+    /* Wedding specific tokens */
+    --wedding-rose: 350 60% 65%;
+    --wedding-blush: 350 40% 92%;
+    --wedding-gold: 40 70% 60%;
+    --wedding-sage: 140 25% 75%;
+    --wedding-cream: 40 30% 96%;
+    --wedding-charcoal: 350 15% 20%;
   }
 
   .dark {
@@ -112,9 +101,7 @@
     --sidebar-border: 350 15% 18%;
     --sidebar-ring: 350 55% 60%;
   }
-}
 
-@layer base {
   * {
     border-color: hsl(var(--border));
   }
@@ -122,101 +109,165 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* Ensure smooth transitions */
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
 @layer components {
+  /* Button Styles */
   .btn-wedding {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    font-weight: 500;
-    transition: all 0.3s;
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    box-shadow: var(--shadow-soft);
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium text-white transition-all duration-300 rounded-full;
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.9) 100%);
+    box-shadow: 0 4px 14px -2px hsl(var(--primary) / 0.3);
   }
 
   .btn-wedding:hover {
-    opacity: 0.9;
-    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px hsl(var(--primary) / 0.4);
+  }
+
+  .btn-wedding:active {
+    transform: translateY(0);
   }
 
   .btn-wedding-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    font-weight: 500;
-    transition: all 0.3s;
-    border: 2px solid hsl(var(--primary));
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium transition-all duration-300 border-2 rounded-full;
+    border-color: hsl(var(--primary));
     color: hsl(var(--primary));
+    background: transparent;
   }
 
   .btn-wedding-outline:hover {
-    background-color: hsl(var(--primary));
+    background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px hsl(var(--primary) / 0.4);
   }
 
+  /* Card Styles */
   .card-wedding {
+    @apply overflow-hidden transition-all duration-300 rounded-xl;
     background-color: hsl(var(--card));
-    border-radius: 1rem;
-    overflow: hidden;
-    transition: all 0.3s;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
 
   .card-wedding:hover {
-    box-shadow: var(--shadow-elevated);
     transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.15);
   }
 
+  /* Background Gradients */
+  .bg-romantic {
+    background: linear-gradient(135deg, hsl(350 40% 92%) 0%, hsl(30 30% 98%) 50%, hsl(350 30% 94%) 100%);
+  }
+
+  /* Text Gradient */
   .text-gradient-gold {
-    background: var(--gradient-gold);
+    background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 50%, #D4AF37 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .bg-romantic {
-    background: var(--gradient-romantic);
+  /* Shadow Utilities */
+  .wedding-shadow {
+    box-shadow: 0 4px 20px -4px hsl(350 30% 70% / 0.15);
   }
 
-  .font-serif {
-    font-family: var(--font-serif);
+  .wedding-shadow-lg {
+    box-shadow: 0 8px 30px -8px hsl(350 30% 60% / 0.12);
   }
 
-  .font-elegant {
-    font-family: var(--font-elegant);
-  }
-
-  .font-sans {
-    font-family: var(--font-sans);
+  .wedding-shadow-xl {
+    box-shadow: 0 20px 50px -15px hsl(350 30% 50% / 0.2);
   }
 }
 
 @layer utilities {
-  .wedding-shadow {
-    box-shadow: var(--shadow-soft);
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
   }
 
-  .wedding-shadow-lg {
-    box-shadow: var(--shadow-card);
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  .wedding-shadow-xl {
-    box-shadow: var(--shadow-elevated);
+  /* Loading state */
+  .loading-skeleton {
+    @apply animate-pulse bg-muted rounded;
   }
+
+  /* Responsive font sizes */
+  .text-responsive-xl {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .text-responsive-lg {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .text-responsive-base {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted) / 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Selection color */
+::selection {
+  background: hsl(var(--primary) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/* Focus visible styles */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Improve image rendering */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
